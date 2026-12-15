@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow,noarchive">
+<title>مولّد اللينكات</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="app.css">
+</head>
+<body style="background:#f4f6f8">
+<div class="mk">
+  <h2>مولّد اللينكات 🎯</h2>
+  <p class="note">اختار المنصة، واللينك اللي هيطلع هو اللي هيحدد الثيم. الشخص اللي هيوصله اللينك بيفتح على المنصة جاهزة على طول.</p>
+
+  <p class="lbl">١) المنصة</p>
+  <div class="grid" id="grid"></div>
+
+  <p class="lbl">٢) اسم الحملة (اختياري — بيظهرلك في رسالة تيليجرام)</p>
+  <div class="row"><input id="camp" type="text" placeholder="camp1" autocomplete="off"></div>
+
+  <p class="lbl">٣) لغة الصفحة</p>
+  <div class="tabs" id="langs">
+    <div class="tab on" data-l="ar">عربي</div>
+    <div class="tab" data-l="en">English</div>
+  </div>
+
+  <p class="lbl">٤) اللينك الجاهز</p>
+  <div class="out" id="out">—</div>
+
+  <div class="btns">
+    <button class="btn" id="copy" type="button">انسخ اللينك</button>
+    <button class="btn plain" id="open" type="button">افتح اللينك</button>
+    <button class="btn plain" id="all" type="button">كل اللينكات</button>
+  </div>
+  <div class="ok" id="ok"></div>
+  <p class="note" style="margin-top:22px">الصفحة دي لك إنت بس. امسحها (أو شيلها) قبل أي استخدام حقيقي.</p>
+</div>
+<script src="themes.js"></script>
+<script>
+(function () {
+  var T = window.THEMES, ORDER = window.THEME_ORDER || ["fb","ig","tt","x","snap"];
+  var cur = "fb", lang = "ar";
+  var okProto = /^https?:$/.test(location.protocol);
+  var base = okProto ? location.origin + "/" : "";
+
+  function build(id) {
+    var slug = (document.getElementById("camp").value || "").replace(/[^\w\-.@]/g, "").slice(0, 40);
+    var q = ["p=" + id];
+    if (slug) q.push("n=" + encodeURIComponent(slug));
+    if (lang === "en") q.push("l=en");
+    return base + "?" + q.join("&");
+  }
+
+  function render() {
+    if (!okProto) {
+      document.getElementById("out").textContent = "⚠️ إنت فاتح الملف من الجهاز على طول. لازم تفتحه من لينك الموقع بعد الرفع.";
+      return;
+    }
+    document.getElementById("out").textContent = build(cur);
+    document.getElementById("ok").textContent = "";
+  }
+
+  var grid = document.getElementById("grid");
+  ORDER.forEach(function (id) {
+    var t = T[id]; if (!t) return;
+    var d = document.createElement("div");
+    d.className = "opt" + (id === cur ? " on" : "");
+    var short = {fb:"فيس", ig:"انستا", tt:"تيك توك", x:"إكس", snap:"سناب"}[id] || id;
+    d.innerHTML = '<div class="n">' + t.emoji + " " + short + '</div><div class="s">?p=' + id + '</div>';
+    d.addEventListener("click", function () {
+      cur = id;
+      Array.prototype.forEach.call(grid.children, function (c) { c.classList.remove("on"); });
+      d.classList.add("on");
+      render();
+    });
+    grid.appendChild(d);
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll("#langs .tab"), function (tb) {
+    tb.addEventListener("click", function () {
+      lang = tb.getAttribute("data-l");
+      Array.prototype.forEach.call(document.querySelectorAll("#langs .tab"), function (x) { x.classList.remove("on"); });
+      tb.classList.add("on");
+      render();
+    });
+  });
+
+  document.getElementById("camp").addEventListener("input", render);
+
+  document.getElementById("copy").addEventListener("click", function () {
+    var txt = build(cur);
+    var done = function () { document.getElementById("ok").textContent = "اتنسخ ✔"; };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(txt).then(done, function () { fallback(txt, done); });
+    } else fallback(txt, done);
+  });
+
+  function fallback(txt, done) {
+    var ta = document.createElement("textarea");
+    ta.value = txt; document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); } catch (e) {}
+    document.body.removeChild(ta);
+  }
+
+  document.getElementById("open").addEventListener("click", function () { window.open(build(cur), "_blank"); });
+
+  document.getElementById("all").addEventListener("click", function () {
+    var lines = ORDER.filter(function (id) { return T[id]; }).map(function (id) {
+      return T[id].nameAr + "  →  " + build(id);
+    });
+    document.getElementById("out").textContent = lines.join("\n");
+    document.getElementById("ok").textContent = "اختار الكل وانسخ";
+  });
+
+  render();
+})();
+</script>
+</body>
+</html>
