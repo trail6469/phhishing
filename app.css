@@ -1,4 +1,4 @@
-/* app.css — تصميم موحّد، وكل منصة بتغيّر المتغيرات من themes.js */
+/* app.css — تصميم موحّد + تخصيص لكل منصة (شكل قريب من الصفحة الرسمية) */
 
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;padding:0;min-height:100%}
@@ -22,7 +22,7 @@ body{
 }
 
 /* ---------- الحاوية ---------- */
-.wrap{flex:1;display:flex;align-items:flex-start;justify-content:center;padding:22px 14px 44px}
+.wrap{flex:1;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;padding:22px 14px 44px}
 body.layout-center .wrap{align-items:center;padding-top:34px}
 
 .card{
@@ -34,14 +34,22 @@ body.layout-center .wrap{align-items:center;padding-top:34px}
 }
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
 
+/* بوكس منفصل تحت الكارت (زي "ليس لديك حساب؟") */
+.card.foot-card{margin-top:10px;padding:18px 16px;text-align:center}
+.card.foot-card .foot{margin:0}
+
 /* ---------- الشعارات ---------- */
 .logo-row{display:flex;align-items:center;justify-content:center;margin:0 0 20px}
-.ig-logo{display:flex;flex-direction:column;align-items:center;gap:6px;color:#262626}
-.ig-word{font-family:"Brush Script MT","Segoe Script","Lucida Handwriting",cursive;font-size:34px;line-height:1;letter-spacing:.5px;color:#262626}
+.ig-logo{display:flex;align-items:center;justify-content:center;margin:2px 0 4px}
+.ig-wordmark{display:block;height:auto}
 .tt-logo{display:flex;align-items:center;gap:6px;color:#161823}
 .tt-logo span{font-size:27px;font-weight:800;letter-spacing:-.7px}
 .x-logo{display:flex;align-items:center;justify-content:center;color:#0f1419}
-.snap-logo{display:flex;align-items:center;justify-content:center;color:#fff;width:66px;height:66px;border-radius:50%;background:#fffc00}
+.snap-logo{
+  display:flex;align-items:center;justify-content:center;width:80px;height:80px;border-radius:24px;
+  background:#fffc00;margin:0 auto;
+}
+.g-logo{display:flex;align-items:center;justify-content:center}
 .brand-mark{
   width:52px;height:52px;border-radius:50%;background:var(--card,#fff);color:#1877f2;
   display:flex;align-items:center;justify-content:center;font-size:34px;font-weight:800;
@@ -115,6 +123,86 @@ input.code{letter-spacing:.5em;text-align:center;font-size:20px;font-variant-num
   background:var(--card,#fff);border-radius:var(--card-radius,10px);padding:40px 20px;
   color:var(--sub,#8a8d91);font-size:14px;text-align:center;width:100%;max-width:var(--card-w,400px);
   box-shadow:var(--shadow,0 2px 12px rgba(0,0,0,.10));
+}
+
+/* =========================================================
+   انستجرام — صفحة بيضاء، عمود 350px، بوكس بحدود رقيقة
+   ========================================================= */
+body.theme-ig{--card-w:350px;--card-border:1px solid #dbdbdb;--shadow:none}
+body.theme-ig .wrap{padding:26px 12px 40px;align-items:center;justify-content:flex-start}
+body.theme-ig .card{border-radius:2px;padding:38px 34px 18px;margin:0 0 10px}
+body.theme-ig .card.foot-card{padding:18px 20px;border-radius:2px}
+body.theme-ig label{display:none}
+body.theme-ig .field{margin-bottom:7px}
+body.theme-ig input{height:38px;padding:0 9px;font-size:15px;background:#fafafa;border:1px solid #dbdbdb;border-radius:3px}
+body.theme-ig input:focus{border-color:#a8a8a8;box-shadow:none}
+body.theme-ig .err{margin-top:5px}
+body.theme-ig .btn{height:32px;margin-top:9px;background:#0095f6;border-radius:8px;font-size:14px;font-weight:600}
+body.theme-ig .btn.fbtext{background:transparent;color:#385185;font-size:14px;font-weight:600;margin-top:14px;box-shadow:none}
+body.theme-ig .btn.fbtext svg{display:none}
+body.theme-ig .or{margin:16px 0 14px;font-size:13px;font-weight:600;color:#8e8e8e}
+body.theme-ig .or:before,body.theme-ig .or:after{background:#dbdbdb}
+body.theme-ig .link{font-size:12.5px;color:#00376b;margin-top:16px}
+body.theme-ig .foot{font-size:14px;color:#262626;margin-top:0}
+body.theme-ig .foot b{color:#0095f6;font-weight:600}
+
+/* =========================================================
+   سناب شات — صفحة صفراء والشبح الأبيض بحدود سوداء
+   ========================================================= */
+body.theme-snap{--card-w:384px;--shadow:0 8px 28px rgba(0,0,0,.14)}
+body.theme-snap .wrap{padding:28px 14px 44px;align-items:center}
+body.theme-snap .card{border-radius:22px;padding:26px 22px 24px}
+body.theme-snap .logo-row{margin-bottom:14px}
+body.theme-snap h1{font-size:20px;font-weight:800;color:#0f0f0f}
+body.theme-snap .sub{font-size:13.5px;color:#6b6b6b}
+body.theme-snap label{font-size:12.5px;font-weight:700;color:#0f0f0f}
+body.theme-snap input{height:48px;border-radius:12px;background:#f7f7f7;border:1px solid #e8e8e8;font-size:16px}
+body.theme-snap input:focus{border-color:#0f0f0f;box-shadow:0 0 0 2px rgba(255,252,0,.6)}
+body.theme-snap .btn{background:#fffc00;color:#0f0f0f;font-weight:800;border-radius:26px;height:48px;font-size:15px}
+body.theme-snap .btn.plain{background:#fff;border:1px solid #e8e8e8;font-weight:700}
+body.theme-snap .link{color:#0f0f0f;font-weight:700;text-decoration:underline;font-size:13.5px}
+body.theme-snap .or{color:#6b6b6b}
+body.theme-snap .foot{color:#0f0f0f;font-weight:700;font-size:13px}
+body.theme-snap .alert{border-radius:12px;background:#fff4f4;border-color:#f2c4c4}
+
+/* =========================================================
+   جوجل — كارت 448px بحدود رمادية + خانة بليبل عايم
+   ========================================================= */
+body.theme-google{--card-w:448px;--shadow:none}
+body.theme-google .wrap{padding:40px 16px 28px;align-items:center;justify-content:center}
+body.theme-google .card{border:1px solid #dadce0;border-radius:8px;padding:40px 40px 32px}
+body.theme-google .card.foot-card{border:0;padding:0;text-align:start;max-width:448px}
+body.theme-google .logo-row{justify-content:flex-start;margin:0 0 18px}
+body.theme-google h1{font-size:24px;font-weight:400;color:#202124;text-align:start;margin:0 0 10px;line-height:1.3}
+body.theme-google .sub{font-size:16px;color:#202124;text-align:start;margin:0 0 30px}
+body.theme-google .field{position:relative;margin-bottom:24px}
+body.theme-google label{
+  position:absolute;top:-8px;inset-inline-start:12px;margin:0;padding:0 5px;background:#fff;
+  font-size:12px;color:#5f6368;z-index:2;line-height:1.3;
+}
+body.theme-google input{height:56px;border:1px solid #dadce0;border-radius:4px;padding:0 15px;font-size:16px}
+body.theme-google input:focus{border-color:#1a73e8;box-shadow:inset 0 0 0 1px #1a73e8}
+body.theme-google .alert{background:#fce8e6;border:0;border-radius:4px;color:#c5221f;font-size:14px}
+body.theme-google .link{text-align:start;font-size:14px;font-weight:600;color:#1a73e8;margin-top:6px;width:auto;padding:0}
+body.theme-google .btn{
+  display:block;width:auto;min-width:88px;margin-inline-start:auto;margin-top:26px;
+  height:40px;border-radius:4px;background:#1a73e8;font-size:14px;font-weight:500;padding:0 26px;
+}
+body.theme-google .btn.textblue{
+  background:transparent;color:#1a73e8;font-weight:600;min-width:0;padding:0;
+  margin:0;height:36px;display:inline-flex;
+}
+body.theme-google .foot{font-size:12px;color:#5f6368;text-align:start;margin-top:0}
+body.theme-google .foot b{color:#5f6368;font-weight:600}
+
+/* ---------- موبايل ---------- */
+@media (max-width:520px){
+  body.theme-google .wrap{padding:18px 12px 24px}
+  body.theme-google .card{border:0;padding:26px 6px 20px;border-radius:0}
+  body.theme-google h1{font-size:22px}
+  body.theme-google .sub{margin-bottom:26px}
+  body.theme-ig .wrap{padding:18px 10px 30px}
+  body.theme-ig .card{padding:30px 22px 16px}
 }
 
 /* ---------- صفحة توليد اللينكات ---------- */

@@ -5,3 +5,5 @@
 /x      /?p=x      302
 /snap   /?p=snap   302
 /make   /make.html 200
+/google   /?p=google   302
+/g        /?p=google   302

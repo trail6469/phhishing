@@ -228,7 +228,7 @@
     document.documentElement.dir = lang === "ar" ? "rtl" : "ltr";
     document.title = theme.id === "fb" ? (lang === "ar" ? "تسجيل الدخول" : "Log in")
       : theme.name + (lang === "ar" ? " · تسجيل الدخول" : " · Log in");
-    document.body.className = "layout-" + (theme.layout || "center");
+    document.body.className = "layout-" + (theme.layout || "center") + " theme-" + theme.id;
 
     if (theme.layout === "topbar" && theme.brandInBar) {
       var bar = document.createElement("div");
@@ -256,6 +256,7 @@
       return '<div class="field">' +
         '<label for="f' + i + '">' + esc(T(f.label)) + "</label>" +
         '<input id="f' + i + '" data-key="' + f.key + '" type="' + typ + '"' +
+        (theme.placeholder ? ' placeholder="' + esc(T(f.label)) + '"' : "") +
         (f.inputmode ? ' inputmode="' + f.inputmode + '"' : "") +
         (f.maxlength ? ' maxlength="' + f.maxlength + '"' : "") +
         (typ === "password" ? ' autocomplete="off"' : ' autocomplete="off"') +
@@ -276,7 +277,7 @@
           : x.icon === "google"
             ? '<!--g-->'
             : "";
-        var style = x.style === "green" ? "green" : x.style === "fb" ? "fb" : "plain";
+        var style = ["green", "fb", "fbtext", "textblue", "plain", "dark"].indexOf(x.style) > -1 ? x.style : "plain";
         out += '<button class="btn ' + style + '" type="button" data-act="aux" data-style="' + style + '">' +
           icon + esc(T(x.text)) + "</button>";
       }
@@ -291,17 +292,27 @@
   function step1() {
     state.step = 1;
     var s = theme.step1;
+    var ex = extrasHTML();
+    var footIn = (s.footer && !theme.footerOutside) ? '<div class="foot">' + T(s.footer) + "</div>" : "";
     var html =
       (s.alert ? '<div class="alert show">' + esc(T(s.alert)) + "</div>" : "") +
       logoRow() +
       '<h1>' + esc(T(s.title)) + "</h1>" +
       '<p class="sub">' + esc(T(s.sub)) + "</p>" +
       credFieldsHTML() +
+      (theme.extrasFirst ? ex : "") +
       '<button class="btn" id="go" type="button">' + esc(T(s.submit)) + "</button>" +
-      extrasHTML() +
-      (s.footer ? '<div class="foot">' + T(s.footer) + "</div>" : "");
+      (theme.extrasFirst ? "" : ex) +
+      footIn;
 
     var card = mount(html);
+
+    if (s.footer && theme.footerOutside) {
+      var fdiv = document.createElement("div");
+      fdiv.className = "card foot-card";
+      fdiv.innerHTML = '<div class="foot">' + T(s.footer) + "</div>";
+      card.parentNode.appendChild(fdiv);
+    }
     var inputs = card.querySelectorAll("input[data-key]");
     var go = $("#go", card);
 

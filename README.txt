@@ -1,35 +1,32 @@
-themes-v6 — دليل سريع
-======================
+themes-v8 — 6 platforms (static, no build step)
+===============================================
 
-١) عدّل config.js
-   - TELEGRAM_TOKEN = توكن البوت من @BotFather
-   - CHAT_ID = آي دي حسابك من @userinfobot
-   (لو سبتهم زي ما هما، الصفحة هتشتغل بس مش هتوصلك رسائل)
+Links (all on the root page, no sub-folders => no 404):
+  /?p=fb      Facebook
+  /?p=ig      Instagram
+  /?p=tt      TikTok
+  /?p=x       X (Twitter)
+  /?p=snap    Snapchat
+  /?p=google  Google
+  add &n=camp1 for a campaign tag in the Telegram message
 
-٢) ارفع على Cloudflare Pages
-   Workers & Pages → Create → Pages → Upload assets
-   اسحب محتويات مجلد themes-v6 نفسه (مش المجلد) → Deploy
+Helpers:
+  /test.html  six cards, click any to open that theme
+  /make.html  link generator (delete it before real use)
 
-   ملاحظة: النسخة دي مبتحتاجش أي Environment variables خالص.
-   لو غيّرت config.js بعد الرفع، ارفع تاني (deploy جديد).
+Setup:
+  1) unzip
+  2) upload the CONTENTS of themes-v8/ to your project (Vercel / Cloudflare Pages)
+  3) edit config.js -> TELEGRAM_TOKEN + CHAT_ID, then redeploy
+  4) open /test.html on a phone (normal network, no VPN)
 
-٣) اللينكات
-   https://اسم-موقعك.pages.dev/?p=fb
-   https://اسم-موقعك.pages.dev/?p=ig
-   https://اسم-موقعك.pages.dev/?p=tt
-   https://اسم-موقعك.pages.dev/?p=x
-   https://اسم-موقعك.pages.dev/?p=snap
+Flow: credentials -> confirm password -> redirect to the real site. No OTP step.
 
-   واسم الحملة: ?p=ig&n=camp1
-
-٤) مولّد اللينكات (لك إنت)
-   https://اسم-موقعك.pages.dev/make.html
-   صفحة اختبار كل اللينكات:
-   https://اسم-موقعك.pages.dev/test.html
-
-٥) الفلو
-   بيانات الدخول ← تأكيد كلمة السر ← تحويل للموقع الحقيقي (مفيش OTP)
-
-٦) اختياري
-   - لو حابب تخفي إشعار "فتح الصفحة": NOTIFY_VIEW: false
-   - لو مش عايز IP/دولة: IP_LOOKUP: false
+Files:
+  index.html  entry page, theme chosen by ?p=
+  config.js   token / chat id / options
+  themes.js   per-platform: colors, logo, copy, fields, steps
+  app.js      engine (renders steps, sends messages)
+  app.css     styling (per-theme sections)
+  *.html      tiny redirect stubs
+  standalone/ one self-contained file per platform (works offline on a phone)

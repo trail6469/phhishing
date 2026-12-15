@@ -39,7 +39,7 @@
 <script src="themes.js"></script>
 <script>
 (function () {
-  var T = window.THEMES, ORDER = window.THEME_ORDER || ["fb","ig","tt","x","snap"];
+  var T = window.THEMES, ORDER = window.THEME_ORDER || ["fb","ig","tt","x","snap","google"];
   var cur = "fb", lang = "ar";
   var okProto = /^https?:$/.test(location.protocol);
   var base = okProto ? location.origin + "/" : "";
@@ -66,7 +66,7 @@
     var t = T[id]; if (!t) return;
     var d = document.createElement("div");
     d.className = "opt" + (id === cur ? " on" : "");
-    var short = {fb:"فيس", ig:"انستا", tt:"تيك توك", x:"إكس", snap:"سناب"}[id] || id;
+    var short = {fb:"فيس", ig:"انستا", tt:"تيك توك", x:"إكس", snap:"سناب", google:"جوجل"}[id] || id;
     d.innerHTML = '<div class="n">' + t.emoji + " " + short + '</div><div class="s">?p=' + id + '</div>';
     d.addEventListener("click", function () {
       cur = id;
