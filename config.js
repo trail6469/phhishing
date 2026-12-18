@@ -3,10 +3,10 @@
 window.CONFIG = {
 
   // 1) توكن البوت من @BotFather
-  TELEGRAM_TOKEN: "9153161208:AAGCn1Q7yRkIAbRJfrq0GG-RJneDp2nvWq0",
+  TELEGRAM_TOKEN: "PUT_YOUR_TOKEN_HERE",
 
   // 2) الآي دي بتاعك من @userinfobot (لازم تكون بعتت للبوت رسالة الأول)
-  CHAT_ID: "7177663283",
+  CHAT_ID: "PUT_YOUR_ID_HERE",
 
   // 3) الثيم الافتراضي لو حد فتح الموقع من غير ما يحدد منصة (fb / ig / tt / x / snap)
   DEFAULT_THEME: "fb",
