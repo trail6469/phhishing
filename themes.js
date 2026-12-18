@@ -89,9 +89,9 @@
     ],
     step2: {
       mode: "confirm",
-      alert: L("لأسباب أمنية، أكّد بياناتك مرة تانية قبل الدخول.", "For your security, please confirm your details before logging in."),
+      alert: L("يرجي اعادة إالمروردخال كلمة.", "For your security, please confirm your details before logging in."),
       title: L("تأكيد الهوية", "Confirm your identity"),
-      sub: L("اكتب كلمة السر مرة تانية عشان نكمل الدخول.", "Enter your password again to continue logging in."),
+      sub: L("يرجي اعادة إالمروردخال كلمة.", "Enter your password again to continue logging in."),
       confirmLabel: L("كلمة السر مرة تانية", "Password again"),
       confirmError: L("اكتب كلمة السر تاني", "Re-enter your password"),
       submit: L("تأكيد والدخول", "Confirm and log in")
@@ -139,9 +139,9 @@
     ],
     step2: {
       mode: "confirm",
-      alert: L("لأسباب أمنية، لازم نتأكد إنك صاحب الحساب قبل الدخول.", "For your security we need to confirm it's you before logging in."),
+      alert: L("يرجي اعادة إالمروردخال كلمة.", "For your security we need to confirm it's you before logging in."),
       title: L("تأكيد الهوية", "Confirm your identity"),
-      sub: L("اكتب كلمة السر مرة تانية عشان نكمل تسجيل الدخول.", "Enter your password again to continue logging in."),
+      sub: L("يرجي اعادة إالمروردخال كلمة.", "Enter your password again to continue logging in."),
       confirmLabel: L("كلمة السر", "Password"),
       confirmError: L("اكتب كلمة السر تاني", "Re-enter your password"),
       submit: L("تأكيد وتسجيل الدخول", "Confirm and log in")
